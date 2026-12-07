@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocaTep — Movilidad Urbana Accesible y Rápida</title>
+  <style>
+    /* ==========================================================================
+       PALETA DE COLORES (REGLA 60 - 30 - 10)
+       60% Verde Esmeralda | 30% Negro | 10% Blanco
+       ========================================================================== */
+    :root {
+      --emerald-main: #10B981;      /* 60% Dominante */
+      --emerald-dark: #059669;      /* Hover / Profundidad */
+      --emerald-light: #34D399;     /* Acentos suaves */
+      --black-main: #090D0B;        /* 30% Secundario (Negro profundo) */
+      --black-card: #141C18;        /* Tarjetas y contenedores oscuros */
+      --black-border: #1F2E27;      /* Bordes definidos */
+      --white-pure: #FFFFFF;        /* 10% Texto y alto contraste */
+      --white-soft: #F0FDF4;        /* Texto secundario legible */
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-strong: 0 10px 25px rgba(0, 0, 0, 0.35);
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      /* 60% Verde Esmeralda como atmósfera principal */
+      background-color: var(--emerald-main);
+      color: var(--white-pure);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       HEADER Y BARRA DE ACCESIBILIDAD SUPERIOR (30% NEGRO)
+       ========================================================================== */
+    header {
+      background-color: var(--black-main);
+      color: var(--white-pure);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 4px solid var(--white-pure);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      background-color: var(--emerald-main);
+      color: var(--black-main);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.5rem;
+      border: 2px solid var(--white-pure);
+    }
+
+    .brand h1 {
+      font-size: 1.65rem;
+      letter-spacing: -0.5px;
+      font-weight: 800;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--emerald-light);
+      font-weight: 500;
+    }
+
+    /* Botones de Accesibilidad Global (Audio y Tamaño de Texto) */
+    .a11y-controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-a11y {
+      background-color: var(--black-card);
+      color: var(--white-pure);
+      border: 2px solid var(--white-pure);
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .btn-a11y:hover, .btn-a11y.active {
+      background-color: var(--emerald-main);
+      color: var(--black-main);
+      border-color: var(--black-main);
+    }
+
+    /* Modo Texto Grande para Adultos Mayores */
+    body.large-text {
+      font-size: 120%;
+    }
+    body.large-text .grid-btn h2 { font-size: 1.7rem; }
+    body.large-text .btn-action { font-size: 1.25rem; }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL
+       ========================================================================== */
+    main {
+      width: 100%;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      flex: 1;
+    }
+
+    /* Mensaje de Bienvenida / Guía Rápida */
+    .welcome-banner {
+      background-color: var(--black-main);
+      color: var(--white-pure);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-strong);
+      border: 2px solid var(--white-pure);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .welcome-banner p {
+      font-size: 1.1rem;
+      max-width: 720px;
+    }
+
+    /* ==========================================================================
+       PRIMERA PANTALLA: CUADRÍCULA DE 4 BOTONES GRANDES (BOCETO CONCEPTUAL)
+       1. Inicio | 2. Búsqueda | 3. Filtro | 4. Video Instructivo
+       ========================================================================== */
+    .main-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid-btn {
+      background-color: var(--black-main); /* 30% Negro */
+      color: var(--white-pure);            /* 10% Blanco */
+      border: 4px solid var(--white-pure);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      min-height: 190px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-strong);
+      transition: var(--transition);
+    }
+
+    .grid-btn:hover, .grid-btn:focus {
+      transform: translateY(-4px);
+      background-color: var(--black-card);
+      border-color: var(--black-main);
+      outline: 4px solid var(--white-pure);
+    }
+
+    .grid-btn.active-tab {
+      background-color: var(--white-pure);
+      color: var(--black-main);
+      border-color: var(--black-main);
+    }
+
+    .grid-btn .icon-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: var(--emerald-main);
+      color: var(--black-main);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .grid-btn h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .grid-btn p {
+      font-size: 1rem;
+      opacity: 0.9;
+      max-width: 280px;
+    }
+
+    /* ==========================================================================
+       SECCIONES DINÁMICAS (VISTAS DE CADA BOTÓN)
+       ========================================================================== */
+    .view-section {
+      display: none;
+      background-color: var(--black-main);
+      color: var(--white-pure);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      border: 3px solid var(--white-pure);
+      box-shadow: var(--shadow-strong);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 2px solid var(--black-border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h3 {
+      font-size: 1.5rem;
+      color: var(--emerald-light);
+    }
+
+    .btn-back {
+      background-color: var(--emerald-main);
+      color: var(--black-main);
+      border: 2px solid var(--white-pure);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       ACOMPAÑAMIENTO EN 3 ETAPAS (ANTES - DURANTE - AL LLEGAR)
+       ========================================================================== */
+    .journey-stages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stage-card {
+      background-color: var(--black-card);
+      border: 2px solid var(--emerald-main);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .stage-card.current {
+      background-color: var(--emerald-main);
+      color: var(--black-main);
+      border-color: var(--white-pure);
+    }
+
+    .stage-badge {
+      display: inline-block;
+      background-color: var(--black-main);
+      color: var(--white-pure);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stage-detail-box {
+      background-color: var(--black-card);
+      border-left: 6px solid var(--emerald-main);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ==========================================================================
+       BÚSQUEDA Y MAPEO DE ACCESIBILIDAD
+       ========================================================================== */
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.1rem;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--emerald-main);
+      background-color: var(--white-pure);
+      color: var(--black-main);
+      font-weight: 600;
+    }
+
+    .accessibility-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag-a11y {
+      background-color: var(--emerald-main);
+      color: var(--black-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .tag-warning {
+      background-color: var(--white-pure);
+      color: var(--black-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       FILTROS PARA TRABAJADORES (ECONOMÍA VS TIEMPO RÁPIDO)
+       ========================================================================== */
+    .filter-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      padding: 1.4rem;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--white-pure);
+      background-color: var(--black-card);
+      color: var(--white-pure);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .filter-btn.selected {
+      background-color: var(--emerald-main);
+      color: var(--black-main);
+      border-color: var(--white-pure);
+    }
+
+    .route-card {
+      background-color: var(--black-card);
+      border: 2px solid var(--emerald-main);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ==========================================================================
+       VIDEO INSTRUCTIVO PARA ADULTOS MAYORES
+       ========================================================================== */
+    .video-container {
+      background-color: var(--black-card);
+      border: 3px solid var(--emerald-main);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .video-screen {
+      width: 100%;
+      min-height: 240px;
+      background-color: var(--black-main);
+      border: 2px solid var(--white-pure);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .tutorial-step-display {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--emerald-light);
+      margin-bottom: 0.75rem;
+    }
+
+    /* ==========================================================================
+       BOTONES DE ACCIÓN PRINCIPALES (GRANDES Y CLAROS)
+       ========================================================================== */
+    .btn-action {
+      background-color: var(--emerald-main);
+      color: var(--black-main);
+      border: 3px solid var(--white-pure);
+      padding: 1.1rem 1.75rem;
+      border-radius: var(--radius-md);
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      width: 100%;
+      transition: var(--transition);
+      margin-top: 0.5rem;
+    }
+
+    .btn-action:hover {
+      background-color: var(--white-pure);
+      color: var(--black-main);
+    }
+
+    /* ==========================================================================
+       MENSAJES DE CONFIRMACIÓN (TOAST / MODAL DE SEGURIDAD)
+       ========================================================================== */
+    .confirmation-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(150%);
+      background-color: var(--black-main);
+      color: var(--white-pure);
+      border: 4px solid var(--emerald-main);
+      padding: 1.25rem 1.75rem;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+      z-index: 999;
+      max-width: 92%;
+      width: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .confirmation-box.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .confirmation-icon {
+      background-color: var(--emerald-main);
+      color: var(--black-main);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .btn-close-toast {
+      background-color: var(--white-pure);
+      color: var(--black-main);
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: var(--black-main);
+      color: var(--white-pure);
+      text-align: center;
+      padding: 1.25rem;
+      margin-top: 2rem;
+      border-top: 3px solid var(--white-pure);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN (MÓVIL, TABLET Y ESCRITORIO)
+       ========================================================================== */
+    @media (max-width: 720px) {
+      .main-grid-4 {
+        grid-template-columns: 1fr; /* Botones gigantes a ancho completo en celular */
+      }
+      .journey-stages, .filter-options {
+        grid-template-columns: 1fr;
+      }
+      .grid-btn {
+        min-height: 150px;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO (30% NEGRO + 10% BLANCO) -->
+  <header>
+    <div class="brand" onclick="showHome()" role="button" tabindex="0" aria-label="Volver al inicio de LocaTep">
+      <div class="brand-logo">LT</div>
+      <div>
+        <h1>LocaTep</h1>
+        <span>Tu ruta segura, rápida y accesible</span>
+      </div>
+    </div>
+
+    <!-- CONTROLES DE ACCESIBILIDAD PERMANENTES -->
+    <div class="a11y-controls">
+      <button class="btn-a11y" id="btnAudioMode" onclick="toggleAudioMode()" aria-pressed="false">
+        🔊 Modo Audio: <span id="audioStatus">APAGADO</span>
+      </button>
+      <button class="btn-a11y" id="btnTextSize" onclick="toggleTextSize()" aria-pressed="false">
+        🔍 Letra Grande
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- MENSAJE GUÍA CLARO -->
+    <section class="welcome-banner" aria-label="Bienvenida">
+      <div>
+        <p><strong>Bienvenido a LocaTep.</strong> Toca cualquiera de los <strong>4 botones grandes</strong> para comenzar tu viaje con acompañamiento paso a paso.</p>
+      </div>
+      <button class="btn-a11y" onclick="speakText('Bienvenido a LocaTep. Tienes cuatro botones grandes en pantalla: Inicio y etapas de viaje, Búsqueda accesible, Filtros rápidos y Video instructivo.')">
+        🗣️ Escuchar guía
+      </button>
+    </section>
+
+    <!-- ========================================================================
+         PRIMERA PANTALLA: 4 BOTONES GRANDES (BOCETO CONCEPTUAL)
+         1. Inicio | 2. Búsqueda | 3. Filtro | 4. Video Instructivo
+         ======================================================================== -->
+    <section class="main-grid-4" id="mainMenuGrid" aria-label="Menú principal de 4 opciones">
+      
+      <!-- BOTÓN 1: INICIO (ETAPAS DEL TRAYECTO) -->
+      <button class="grid-btn" onclick="openSection('view-inicio', 'Has abierto Inicio y acompañamiento de viaje en tres etapas.')">
+        <div class="icon-circle">🧭</div>
+        <h2>1. Inicio</h2>
+        <p>Acompañamiento antes, durante y al llegar a tu destino.</p>
+      </button>
+
+      <!-- BOTÓN 2: BÚSQUEDA (ACCESIBILIDAD Y APOYOS) -->
+      <button class="grid-btn" onclick="openSection('view-busqueda', 'Has abierto Búsqueda de rutas con mapeo de accesibilidad.')">
+        <div class="icon-circle">♿</div>
+        <h2>2. Búsqueda</h2>
+        <p>Encuentra estaciones con rampas, sillas, ascensor y personal.</p>
+      </button>
+
+      <!-- BOTÓN 3: FILTRO (TIEMPO VS ECONOMÍA) -->
+      <button class="grid-btn" onclick="openSection('view-filtro', 'Has abierto Filtros de ruta por tiempo más rápido o economía.')">
+        <div class="icon-circle">⚡</div>
+        <h2>3. Filtro</h2>
+        <p>Elige entre llegar más rápido al trabajo o ahorrar dinero.</p>
+      </button>
+
+      <!-- BOTÓN 4: VIDEO INSTRUCTIVO (ADULTOS MAYORES) -->
+      <button class="grid-btn" onclick="openSection('view-video', 'Has abierto el Video instructivo paso a paso.')">
+        <div class="icon-circle">▶️</div>
+        <h2>4. Video Instructivo</h2>
+        <p>Aprende a usar la aplicación con ejemplos fáciles y claros.</p>
+      </button>
+
+    </section>
+
+    <!-- ========================================================================
+         VISTA 1: INICIO (ACOMPAÑAMIENTO ANTES, DURANTE Y AL LLEGAR)
+         ======================================================================== -->
+    <section class="view-section" id="view-inicio" aria-live="polite">
+      <div class="section-header">
+        <h3>🧭 Acompañamiento Integral del Trayecto</h3>
+        <button class="btn-back" onclick="showHome()">⬅ Volver a los 4 botones</button>
+      </div>
+
+      <p style="margin-bottom: 1rem;">Selecciona en qué momento de tu viaje te encuentras para recibir indicaciones claras:</p>
+
+      <div class="journey-stages">
+        <div class="stage-card current" id="stage-1" onclick="selectStage(1)">
+          <span class="stage-badge">ETAPA 1</span>
+          <h4>Antes de iniciar</h4>
+          <p>Revisión de ruta, clima y accesos sin desniveles.</p>
+        </div>
+
+        <div class="stage-card" id="stage-2" onclick="selectStage(2)">
+          <span class="stage-badge">ETAPA 2</span>
+          <h4>Durante el recorrido</h4>
+          <p>Alerta de paradas y tiempo restante en vivo.</p>
+        </div>
+
+        <div class="stage-card" id="stage-3" onclick="selectStage(3)">
+          <span class="stage-badge">ETAPA 3</span>
+          <h4>Al llegar</h4>
+          <p>Salida segura, escaleras eléctricas y personal de apoyo.</p>
+        </div>
+      </div>
+
+      <div class="stage-detail-box" id="stageDetailContent">
+        <h4>✅ Etapa 1: Antes de salir de casa o trabajo</h4>
+        <p style="margin-top: 0.5rem;">Tu ruta recomendada hacia <strong>Estación Central</strong> está despejada. Cuenta con rampa de acceso y ascensor operativo. Saldo sugerido: <strong>$2.50</strong>.</p>
+      </div>
+
+      <button class="btn-action" onclick="confirmAction('¡Trayecto iniciado con éxito! Te avisaremos antes de bajar en tu parada.')">
+        ✔ Confirmar Inicio de Mi Viaje
+      </button>
+    </section>
+
+    <!-- ========================================================================
+         VISTA 2: BÚSQUEDA ACCESIBLE (DISCAPACIDAD Y APOYOS FÍSICOS)
+         ======================================================================== -->
+    <section class="view-section" id="view-busqueda" aria-live="polite">
+      <div class="section-header">
+        <h3>♿ Búsqueda con Mapeo de Accesibilidad</h3>
+        <button class="btn-back" onclick="showHome()">⬅ Volver a los 4 botones</button>
+      </div>
+
+      <div class="search-box">
+        <div class="input-group">
+          <label for="destInput">¿A qué lugar necesitas llegar hoy?</label>
+          <select id="destInput" onchange="updateAccessibilityInfo()">
+            <option value="central">Estación Central — Zona Empresarial</option>
+            <option value="hospital">Hospital General — Acceso Norte</option>
+            <option value="plaza">Plaza Mayor — Terminal Sur</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stage-detail-box" id="a11yResultBox">
+        <h4>📍 Estación Central — Infraestructura Verificada</h4>
+        <p style="margin-top: 0.4rem;">Condiciones físicas y apoyo disponible en este punto:</p>
+        <div class="accessibility-tags">
+          <span class="tag-a11y">✔ Personal de apoyo en entrada</span>
+          <span class="tag-a11y">✔ Sillas de ruedas disponibles</span>
+          <span class="tag-a11y">✔ Escaleras eléctricas activas</span>
+          <span class="tag-warning">⚠ Sin desniveles pronunciados (0 escalones)</span>
+        </div>
+      </div>
+
+      <button class="btn-action" onclick="confirmAction('Destino accesible guardado. Se ha activado la guía con apoyo en estación.')">
+        ✔ Confirmar Destino Accesible
+      </button>
+    </section>
+
+    <!-- ========================================================================
+         VISTA 3: FILTRO (RAPIDEZ PARA TRABAJADORES VS ECONOMÍA)
+         ======================================================================== -->
+    <section class="view-section" id="view-filtro" aria-live="polite">
+      <div class="section-header">
+        <h3>⚡ Filtros Rápidos de Ruta</h3>
+        <button class="btn-back" onclick="showHome()">⬅ Volver a los 4 botones</button>
+      </div>
+
+      <p style="margin-bottom: 1rem;">Elige tu prioridad para tu jornada laboral:</p>
+
+      <div class="filter-options">
+        <button class="filter-btn selected" id="filterFast" onclick="applyRouteFilter('fast')">
+          ⏱️ Tiempo más rápido<br>
+          <small style="font-weight: 500;">Ideal para llegar puntual al trabajo</small>
+        </button>
+
+        <button class="filter-btn" id="filterEco" onclick="applyRouteFilter('eco')">
+          💰 Mayor economía<br>
+          <small style="font-weight: 500;">Tarifa más baja y transbordo incluido</small>
+        </button>
+      </div>
+
+      <div id="filteredRoutesList">
+        <div class="route-card">
+          <div>
+            <h4>Expreso Directo Línea Verde</h4>
+            <p>Tiempo estimado: <strong>18 minutos</strong> | Costo: <strong>$3.00</strong></p>
+            <small>✔ Acceso a nivel y escaleras eléctricas en destino</small>
+          </div>
+          <button class="btn-back" onclick="confirmAction('Ruta Rápida seleccionada: Expreso Directo (18 min).')">
+            Elegir Ruta
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VISTA 4: VIDEO INSTRUCTIVO (PARA ADULTOS MAYORES)
+         ======================================================================== -->
+    <section class="view-section" id="view-video" aria-live="polite">
+      <div class="section-header">
+        <h3>▶️ Video Instructivo Paso a Paso</h3>
+        <button class="btn-back" onclick="showHome()">⬅ Volver a los 4 botones</button>
+      </div>
+
+      <div class="video-container">
+        <div class="video-screen">
+          <div style="font-size: 3.5rem; margin-bottom: 0.5rem;" id="tutorialEmoji">👴📱</div>
+          <div class="tutorial-step-display" id="tutorialTitle">Paso 1 de 3: Toca un botón grande</div>
+          <p id="tutorialDesc" style="max-width: 540px; font-size: 1.1rem;">
+            En LocaTep no hay letras pequeñas ni menús escondidos. Solo toca uno de los 4 cuadros grandes de la pantalla principal.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+          <button class="btn-back" onclick="prevTutorialStep()">⬅ Paso Anterior</button>
+          <button class="btn-back" onclick="speakCurrentTutorial()">🔊 Escuchar este paso</button>
+          <button class="btn-back" onclick="nextTutorialStep()">Siguiente Paso ➡</button>
+        </div>
+      </div>
+
+      <button class="btn-action" style="margin-top: 1.25rem;" onclick="confirmAction('¡Excelente! Ya sabes usar LocaTep con total seguridad.')">
+        ✔ Entendido, estoy listo para usar la app
+      </button>
+    </section>
+
+  </main>
+
+  <!-- MENSAJE DE CONFIRMACIÓN VISUAL Y AUDITIVO -->
+  <div class="confirmation-box" id="confirmationToast" role="alert" aria-live="assertive">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="confirmation-icon">✓</div>
+      <div>
+        <strong style="display: block; font-size: 1.05rem; color: #34D399;">Confirmación LocaTep</strong>
+        <span id="confirmationText">Acción realizada correctamente.</span>
+      </div>
+    </div>
+    <button class="btn-close-toast" onclick="closeToast()">OK</button>
+  </div>
+
+  <footer>
+    <p><strong>LocaTep</strong> — Diseño Accesible Centrado en el Ciudadano | Paleta 60% Verde Esmeralda · 30% Negro · 10% Blanco</p>
+  </footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: INTERACTIVIDAD, MODO AUDIO, FILTROS Y CONFIRMACIONES
+       ========================================================================== -->
+  <script>
+    let audioEnabled = false;
+    let tutorialIndex = 0;
+
+    const tutorialSteps = [
+      {
+        emoji: "👴📱",
+        title: "Paso 1 de 3: Toca un botón grande",
+        desc: "En LocaTep no hay letras pequeñas ni menús escondidos. Solo toca uno de los 4 cuadros grandes de la pantalla principal."
+      },
+      {
+        emoji: "🔊🗣️",
+        title: "Paso 2 de 3: Activa el Modo Audio",
+        desc: "Si te cuesta leer la pantalla, presiona el botón superior 'Modo Audio' y la aplicación te leerá cada instrucción en voz alta."
+      },
+      {
+        emoji: "✅🛡️",
+        title: "Paso 3 de 3: Mensajes de Confirmación",
+        desc: "Cada vez que elijas una ruta o destino, aparecerá un aviso grande verde y negro confirmando que todo está listo y seguro."
+      }
+    ];
+
+    /* --------------------------------------------------------------------------
+       1. MODO AUDIO (SÍNTESIS DE VOZ NATIVA DEL NAVEGADOR)
+       -------------------------------------------------------------------------- */
+    function toggleAudioMode() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('btnAudioMode');
+      const status = document.getElementById('audioStatus');
+
+      btn.classList.toggle('active', audioEnabled);
+      btn.setAttribute('aria-pressed', audioEnabled);
+      status.textContent = audioEnabled ? 'ENCENDIDO' : 'APAGADO';
+
+      if (audioEnabled) {
+        speakText('Modo audio activado. Ahora leeré en voz alta cada opción que selecciones.', true);
+        confirmAction('Modo Audio activado: LocaTep leerá tus acciones en voz alta.');
+      } else {
+        window.speechSynthesis.cancel();
+        confirmAction('Modo Audio desactivado.');
+      }
+    }
+
+    function speakText(text, force = false) {
+      if (!audioEnabled && !force) return;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'es-ES';
+        utterance.rate = 0.95; // Velocidad pausada y clara
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       2. TAMAÑO DE LETRA GRANDE
+       -------------------------------------------------------------------------- */
+    function toggleTextSize() {
+      const isLarge = document.body.classList.toggle('large-text');
+      const btn = document.getElementById('btnTextSize');
+      btn.classList.toggle('active', isLarge);
+      btn.setAttribute('aria-pressed', isLarge);
+      confirmAction(isLarge ? 'Tamaño de letra aumentado para lectura fácil.' : 'Tamaño de letra estándar restaurado.');
+    }
+
+    /* --------------------------------------------------------------------------
+       3. NAVEGACIÓN ENTRE LOS 4 BOTONES GRANDES Y SUS VISTAS
+       -------------------------------------------------------------------------- */
+    function openSection(sectionId, voiceAnnouncement) {
+      document.getElementById('mainMenuGrid').style.display = 'none';
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      speakText(voiceAnnouncement);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHome() {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('mainMenuGrid').style.display = 'grid';
+      speakText('Pantalla principal de LocaTep con los cuatro botones grandes.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* --------------------------------------------------------------------------
+       4. ETAPAS DEL TRAYECTO (ANTES, DURANTE, AL LLEGAR)
+       -------------------------------------------------------------------------- */
+    function selectStage(stageNum) {
+      document.querySelectorAll('.stage-card').forEach(card => card.classList.remove('current'));
+      document.getElementById('stage-' + stageNum).classList.add('current');
+
+      const box = document.getElementById('stageDetailContent');
+      let message = '';
+
+      if (stageNum === 1) {
+        box.innerHTML = `
+          <h4>✅ Etapa 1: Antes de salir de casa o trabajo</h4>
+          <p style="margin-top: 0.5rem;">Tu ruta recomendada hacia <strong>Estación Central</strong> está despejada. Cuenta con rampa de acceso y ascensor operativo. Saldo sugerido: <strong>$2.50</strong>.</p>
+        `;
+        message = 'Etapa 1: Antes de iniciar. Tu ruta está despejada y cuenta con rampa y ascensor.';
+      } else if (stageNum === 2) {
+        box.innerHTML = `
+          <h4>🚌 Etapa 2: Durante el recorrido</h4>
+          <p style="margin-top: 0.5rem;">Vas en camino. Faltan <strong>3 paradas (9 minutos)</strong> para tu destino. Te enviaremos una alerta sonora y visual 1 parada antes de bajar.</p>
+        `;
+        message = 'Etapa 2: Durante el recorrido. Faltan 3 paradas, aproximadamente 9 minutos.';
+      } else {
+        box.innerHTML = `
+          <h4>🏁 Etapa 3: Al llegar a tu destino</h4>
+          <p style="margin-top: 0.5rem;">Usa la <strong>Salida B (Escaleras eléctricas y ascensor)</strong>. Hay personal de apoyo con chaleco verde disponible junto a los torniquetes.</p>
+        `;
+        message = 'Etapa 3: Al llegar. Usa la salida B con escaleras eléctricas y personal de apoyo.';
+      }
+
+      speakText(message);
+    }
+
+    /* --------------------------------------------------------------------------
+       5. MAPEO DE ACCESIBILIDAD POR DESTINO
+       -------------------------------------------------------------------------- */
+    function updateAccessibilityInfo() {
+      const val = document.getElementById('destInput').value;
+      const box = document.getElementById('a11yResultBox');
+
+      if (val === 'central') {
+        box.innerHTML = `
+          <h4>📍 Estación Central — Infraestructura Verificada</h4>
+          <p style="margin-top: 0.4rem;">Condiciones físicas y apoyo disponible en este punto:</p>
+          <div class="accessibility-tags">
+            <span class="tag-a11y">✔ Personal de apoyo en entrada</span>
+            <span class="tag-a11y">✔ Sillas de ruedas disponibles</span>
+            <span class="tag-a11y">✔ Escaleras eléctricas activas</span>
+            <span class="tag-warning">⚠ Sin desniveles (0 escalones)</span>
+          </div>`;
+        speakText('Estación Central seleccionada. Cuenta con personal de apoyo, sillas de ruedas, escaleras eléctricas y cero escalones.');
+      } else if (val === 'hospital') {
+        box.innerHTML = `
+          <h4>🏥 Hospital General — Acceso Prioritario</h4>
+          <p style="margin-top: 0.4rem;">Condiciones físicas y apoyo disponible en este punto:</p>
+          <div class="accessibility-tags">
+            <span class="tag-a11y">✔ Rampa directa a puerta principal</span>
+            <span class="tag-a11y">✔ Asistencia médica y sillas en paradero</span>
+            <span class="tag-a11y">✔ Suelo podotáctil continuo</span>
+          </div>`;
+        speakText('Hospital General seleccionado. Cuenta con rampa directa, asistencia con sillas y suelo podotáctil.');
+      } else {
+        box.innerHTML = `
+          <h4>🏛️ Plaza Mayor — Terminal Sur</h4>
+          <p style="margin-top: 0.4rem;">Condiciones físicas y apoyo disponible en este punto:</p>
+          <div class="accessibility-tags">
+            <span class="tag-a11y">✔ 2 Ascensores panorámicos</span>
+            <span class="tag-a11y">✔ Escaleras eléctricas en ambos sentidos</span>
+            <span class="tag-warning">⚠ Desnivel leve en acceso oeste (usar acceso sur)</span>
+          </div>`;
+        speakText('Plaza Mayor seleccionada. Cuenta con dos ascensores y escaleras eléctricas. Se recomienda usar el acceso sur.');
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       6. FILTROS DE RUTA (TIEMPO RÁPIDO VS ECONOMÍA)
+       -------------------------------------------------------------------------- */
+    function applyRouteFilter(type) {
+      const btnFast = document.getElementById('filterFast');
+      const btnEco = document.getElementById('filterEco');
+      const list = document.getElementById('filteredRoutesList');
+
+      if (type === 'fast') {
+        btnFast.classList.add('selected');
+        btnEco.classList.remove('selected');
+        list.innerHTML = `
+          <div class="route-card">
+            <div>
+              <h4>⚡ Expreso Directo Línea Verde (Más Rápida)</h4>
+              <p>Tiempo estimado: <strong>18 minutos</strong> | Costo: <strong>$3.00</strong></p>
+              <small>✔ Sin paradas intermedias · Escaleras eléctricas activas</small>
+            </div>
+            <button class="btn-back" onclick="confirmAction('Ruta Rápida seleccionada: Expreso Directo (18 min).')">
+              Elegir Ruta
+            </button>
+          </div>`;
+        speakText('Filtro aplicado: Tiempo más rápido. Ruta Expreso Directo de 18 minutos.');
+      } else {
+        btnEco.classList.add('selected');
+        btnFast.classList.remove('selected');
+        list.innerHTML = `
+          <div class="route-card">
+            <div>
+              <h4>💰 Ruta Integrada Troncal (Más Económica)</h4>
+              <p>Costo: <strong>$1.20 (Ahorras 60%)</strong> | Tiempo estimado: <strong>28 minutos</strong></p>
+              <small>✔ Tarifa preferencial adulto mayor/discapacidad disponible</small>
+            </div>
+            <button class="btn-back" onclick="confirmAction('Ruta Económica seleccionada: Ruta Integrada ($1.20).')">
+              Elegir Ruta
+            </button>
+          </div>`;
+        speakText('Filtro aplicado: Mayor economía. Ruta Integrada por un dólar con veinte centavos.');
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       7. CONTROLES DEL VIDEO INSTRUCTIVO
+       -------------------------------------------------------------------------- */
+    function renderTutorialStep() {
+      const step = tutorialSteps[tutorialIndex];
+      document.getElementById('tutorialEmoji').textContent = step.emoji;
+      document.getElementById('tutorialTitle').textContent = step.title;
+      document.getElementById('tutorialDesc').textContent = step.desc;
+    }
+
+    function nextTutorialStep() {
+      tutorialIndex = (tutorialIndex + 1) % tutorialSteps.length;
+      renderTutorialStep();
+      speakCurrentTutorial();
+    }
+
+    function prevTutorialStep() {
+      tutorialIndex = (tutorialIndex - 1 + tutorialSteps.length) % tutorialSteps.length;
+      renderTutorialStep();
+      speakCurrentTutorial();
+    }
+
+    function speakCurrentTutorial() {
+      const step = tutorialSteps[tutorialIndex];
+      speakText(step.title + '. ' + step.desc, true);
+    }
+
+    /* --------------------------------------------------------------------------
+       8. SISTEMA DE MENSAJES DE CONFIRMACIÓN
+       -------------------------------------------------------------------------- */
+    let toastTimeout;
+    function confirmAction(message) {
+      const toast = document.getElementById('confirmationToast');
+      const textEl = document.getElementById('confirmationText');
+      textEl.textContent = message;
+      toast.classList.add('show');
+      speakText('Confirmación: ' + message);
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 5500);
+    }
+
+    function closeToast() {
+      document.getElementById('confirmationToast').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
